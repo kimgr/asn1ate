@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/env sh
 
 # For every *.asn file, run it through test.py and pipe
 # the result back to Python.
@@ -10,16 +10,29 @@
 
 set -e
 
-export PYTHONPATH=`pwd`
+PYTHONPATH="$(pwd)"
+export PYTHONPATH
+if command -v uv >/dev/null 2>&1
+then
+    # Automatically uses .venv and install dependencies
+    RUNPY='uv run'
+elif command -v python >/dev/null 2>&1
+then
+    RUNPY='python'
+else
+    # Debian/Ubuntu doesn't call Python "python"
+    RUNPY='python3'
+fi
+
 for f in testdata/*.asn;
 do
     echo "Checking $f";
     rm -rf _testdir/
-    mkdir -p _testdir/
-    python asn1ate/test.py --outdir=_testdir --gen $f
+    mkdir _testdir/
+    $RUNPY src/asn1ate/test.py --outdir=_testdir --gen "$f"
     # Run python over _testdir/*.py
     for m in _testdir/*.py;
     do
-        python $m
+        $RUNPY "$m"
     done
 done

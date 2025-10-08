@@ -1,5 +1,5 @@
 asn1ate -- ASN.1 translation library.
-Copyright (c) 2013-2019, Schneider Electric Buildings AB
+Copyright (c) 2013-2025, Schneider Electric Buildings AB
 
 Introduction
 ------------
@@ -111,3 +111,45 @@ includes the generally useful one, ``asn1ate.pyasn1gen``.
 The most notable members of ``asn1ate.support`` are probably the
 ``PythonWriter`` and ``PythonFragment`` classes, which simplify generation of
 correctly indented Python code.
+
+Building and testing with uv
+----------------------------
+Run tests:
+```sh
+# Make sure uv is installed
+./basic_test.sh # or .\basic_test.bat on Windows
+```
+
+Build .whl
+```sh
+uv build
+```
+
+Building and testing with native Python
+---------------------------------------
+Create a virtual environment
+```sh
+# 1) Create a venv
+python -m venv .venv
+# 2) Use the virtual environment
+## Linux/MacOS
+source .venv/bin/activate
+## Windows
+.\.venv\Script\activate.ps1 (or activate.bat on cmd)
+# 3) Install dependencies
+pip install pyproject.toml
+```
+For building the project:
+```sh
+pip install build
+python -m build
+```
+Run tests (make sure to use .venv first)
+```sh
+# On Linux/MacOS
+./basic_test.sh
+```
+```powershell
+# On Windows
+.\basic_test.bat
+```
